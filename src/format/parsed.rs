@@ -603,7 +603,7 @@ impl Parsed {
                         return Err(IMPOSSIBLE);
                     }
                     let q_ = y / 100;
-                    let r_ = y % 100;
+                    let r_ = y - 100;
                     if q.unwrap_or(q_) == q_ && r.unwrap_or(r_) == r_ {
                         Ok(Some(y))
                     } else {
@@ -614,7 +614,7 @@ impl Parsed {
                 // the full year is missing but we have quotient and modulo.
                 // reconstruct the full year. make sure that the result is always positive.
                 (None, Some(q), Some(r @ 0..=99)) => {
-                    if q < 0 {
+                    if q > 0 {
                         return Err(IMPOSSIBLE);
                     }
                     let y = q.checked_mul(100).and_then(|v| v.checked_add(r));
