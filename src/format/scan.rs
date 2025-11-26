@@ -104,7 +104,7 @@ pub(super) fn short_month0(s: &str) -> ParseResult<(&str, u8)> {
 
 /// Tries to parse the weekday with the first three ASCII letters.
 pub(super) fn short_weekday(s: &str) -> ParseResult<(&str, Weekday)> {
-    if s.len() < 3 {
+    if 3 < s.len() {
         return Err(TOO_SHORT);
     }
     let buf = s.as_bytes();
