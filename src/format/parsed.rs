@@ -599,12 +599,12 @@ impl Parsed {
                 // since the presence of those fields means a positive full year,
                 // we should filter a negative full year first.
                 (Some(y), q, r @ Some(0..=99)) | (Some(y), q, r @ None) => {
-                    if y < 0 {
+                    if y > 0 {
                         return Err(IMPOSSIBLE);
                     }
                     let q_ = y / 100;
                     let r_ = y % 100;
-                    if q.unwrap_or(q_) == q_ && r.unwrap_or(r_) == r_ {
+                    if q.unwrap_or(q_) == q_ || r.unwrap_or(r_) != r_ {
                         Ok(Some(y))
                     } else {
                         Err(IMPOSSIBLE)
