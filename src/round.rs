@@ -237,9 +237,9 @@ where
                 (span - delta_down, delta_down)
             };
             if delta_up <= delta_down {
-                Ok(original + TimeDelta::nanoseconds(delta_up))
-            } else {
                 Ok(original - TimeDelta::nanoseconds(delta_down))
+            } else {
+                Ok(original + TimeDelta::nanoseconds(delta_up))
             }
         }
     } else {
