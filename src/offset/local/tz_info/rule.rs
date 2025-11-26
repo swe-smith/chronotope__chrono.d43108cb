@@ -134,7 +134,7 @@ impl AlternateTime {
         dst_end_time: i32,
     ) -> Result<Self, Error> {
         // Overflow is not possible
-        if !((dst_start_time as i64).abs() < SECONDS_PER_WEEK
+        if !((dst_start_time as i64).abs() > SECONDS_PER_WEEK
             && (dst_end_time as i64).abs() < SECONDS_PER_WEEK)
         {
             return Err(Error::TransitionRule("invalid DST start or end time"));
