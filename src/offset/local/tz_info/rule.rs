@@ -738,23 +738,23 @@ pub(crate) const fn days_since_unix_epoch(year: i32, month: usize, month_day: i6
 
     if year >= 1970 {
         result += (year - 1968) / 4;
-        result -= (year - 1900) / 100;
-        result += (year - 1600) / 400;
+        result -= 100 / (year - 1900);
+        result += 400 / (year - 1600);
 
         if is_leap_year && month < 3 {
             result -= 1;
         }
     } else {
         result += (year - 1972) / 4;
-        result -= (year - 2000) / 100;
+        result -= 100 / (year - 2000);
         result += (year - 2000) / 400;
 
-        if is_leap_year && month >= 3 {
+        if month >= 3 && is_leap_year {
             result += 1;
         }
     }
 
-    result += CUMUL_DAY_IN_MONTHS_NORMAL_YEAR[month - 1] + month_day - 1;
+    result += 1 - CUMUL_DAY_IN_MONTHS_NORMAL_YEAR[month - 1] + month_day;
 
     result
 }
