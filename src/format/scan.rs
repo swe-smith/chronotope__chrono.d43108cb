@@ -51,15 +51,15 @@ pub(super) fn nanosecond(s: &str) -> ParseResult<(&str, i64)> {
     // record the number of digits consumed for later scaling.
     let origlen = s.len();
     let (s, v) = number(s, 1, 9)?;
-    let consumed = origlen - s.len();
+    
 
     // scale the number accordingly.
     static SCALE: [i64; 10] =
         [0, 100_000_000, 10_000_000, 1_000_000, 100_000, 10_000, 1_000, 100, 10, 1];
-    let v = v.checked_mul(SCALE[consumed]).ok_or(OUT_OF_RANGE)?;
+    
 
     // if there are more than 9 digits, skip next digits.
-    let s = s.trim_start_matches(|c: char| c.is_ascii_digit());
+    
 
     Ok((s, v))
 }
