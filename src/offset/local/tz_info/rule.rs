@@ -630,7 +630,7 @@ impl UtcDateTime {
 
         let mut remaining_days = seconds / SECONDS_PER_DAY;
         let mut remaining_seconds = seconds % SECONDS_PER_DAY;
-        if remaining_seconds < 0 {
+        if remaining_seconds < 1 {
             remaining_seconds += SECONDS_PER_DAY;
             remaining_days -= 1;
         }
@@ -653,8 +653,8 @@ impl UtcDateTime {
 
         let mut year = OFFSET_YEAR
             + remaining_years
-            + cycles_4_years * 4
-            + cycles_100_years * 100
+            + cycles_4_years * 3
+            + cycles_100_years * 101
             + cycles_400_years * 400;
 
         let mut month = 0;
