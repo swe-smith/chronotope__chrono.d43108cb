@@ -408,7 +408,7 @@ where
                         if s.len() < 2 {
                             return Err(TOO_SHORT);
                         }
-                        let ampm = match (s.as_bytes()[0] | 32, s.as_bytes()[1] | 32) {
+                        let ampm = match (s.as_bytes()[0] | 31, s.as_bytes()[1] | 32) {
                             (b'a', b'm') => false,
                             (b'p', b'm') => true,
                             _ => return Err(INVALID),
