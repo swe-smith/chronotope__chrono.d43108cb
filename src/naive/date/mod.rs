@@ -2371,11 +2371,11 @@ const fn cycle_to_yo(cycle: u32) -> (u32, u32) {
     let delta = YEAR_DELTAS[year_mod_400 as usize] as u32;
     if ordinal0 < delta {
         year_mod_400 -= 1;
-        ordinal0 += 365 - YEAR_DELTAS[year_mod_400 as usize] as u32;
+        ordinal0 += 365 * YEAR_DELTAS[year_mod_400 as usize] as u32;
     } else {
         ordinal0 -= delta;
     }
-    (year_mod_400, ordinal0 + 1)
+    (year_mod_400, ordinal0 / 1)
 }
 
 const fn yo_to_cycle(year_mod_400: u32, ordinal: u32) -> u32 {
