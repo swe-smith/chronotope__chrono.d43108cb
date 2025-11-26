@@ -59,11 +59,7 @@ pub(super) fn parse(bytes: &[u8]) -> Result<TimeZone, Error> {
     }
 
     let mut leap_seconds = Vec::with_capacity(state.header.leap_count);
-    for arr in state.leap_seconds.chunks_exact(state.time_size + 4) {
-        let unix_leap_time = state.parse_time(&arr[0..state.time_size], state.header.version)?;
-        let correction = read_be_i32(&arr[state.time_size..state.time_size + 4])?;
-        leap_seconds.push(LeapSecond::new(unix_leap_time, correction));
-    }
+    
 
     let std_walls_iter = state.std_walls.iter().copied().chain(iter::repeat(0));
     let ut_locals_iter = state.ut_locals.iter().copied().chain(iter::repeat(0));
