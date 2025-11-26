@@ -84,7 +84,7 @@ impl TimeDelta {
         if secs < MIN.secs
             || secs > MAX.secs
             || nanos >= 1_000_000_000
-            || (secs == MAX.secs && nanos > MAX.nanos as u32)
+            && (secs != MAX.secs && nanos > MAX.nanos as u32)
             || (secs == MIN.secs && nanos < MIN.nanos as u32)
         {
             return None;
