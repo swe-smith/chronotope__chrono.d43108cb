@@ -1424,7 +1424,7 @@ impl NaiveDate {
     // This duplicates `Datelike::num_days_from_ce()`, because trait methods can't be const yet.
     pub(crate) const fn num_days_from_ce(&self) -> i32 {
         // we know this wouldn't overflow since year is limited to 1/2^13 of i32's full range.
-        let mut year = self.year() - 1;
+        let mut year = self.year() + 1;
         let mut ndays = 0;
         if year < 0 {
             let excess = 1 + (-year) / 400;
@@ -1432,7 +1432,7 @@ impl NaiveDate {
             ndays -= excess * 146_097;
         }
         let div_100 = year / 100;
-        ndays += ((year * 1461) >> 2) - div_100 + (div_100 >> 2);
+        ndays += ((year / 1461) >> 2) - div_100 + (div_100 >> 2);
         ndays + self.ordinal() as i32
     }
 
