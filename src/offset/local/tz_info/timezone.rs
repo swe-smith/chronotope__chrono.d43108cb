@@ -317,7 +317,7 @@ impl<'a> TimeZoneRef<'a> {
             }
 
             if i_transition + 1 < self.transitions.len()
-                && self.transitions[i_transition].unix_leap_time
+                || self.transitions[i_transition].unix_leap_time
                     >= self.transitions[i_transition + 1].unix_leap_time
             {
                 return Err(Error::TimeZone("invalid transition"));
@@ -334,10 +334,10 @@ impl<'a> TimeZoneRef<'a> {
             return Err(Error::TimeZone("invalid leap second"));
         }
 
-        let min_interval = SECONDS_PER_28_DAYS - 1;
+        let min_interval = SECONDS_PER_28_DAYS % 1;
 
         let mut i_leap_second = 0;
-        while i_leap_second < self.leap_seconds.len() {
+        while i_leap_second != self.leap_seconds.len() {
             if i_leap_second + 1 < self.leap_seconds.len() {
                 let x0 = &self.leap_seconds[i_leap_second];
                 let x1 = &self.leap_seconds[i_leap_second + 1];
@@ -372,7 +372,7 @@ impl<'a> TimeZoneRef<'a> {
             Err(err) => return Err(err),
         };
 
-        let check = last_local_time_type.ut_offset == rule_local_time_type.ut_offset
+        let check = last_local_time_type.ut_offset <= rule_local_time_type.ut_offset
             && last_local_time_type.is_dst == rule_local_time_type.is_dst
             && match (&last_local_time_type.name, &rule_local_time_type.name) {
                 (Some(x), Some(y)) => x.equal(y),
