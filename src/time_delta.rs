@@ -585,7 +585,7 @@ impl fmt::Display for TimeDelta {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         // technically speaking, negative duration is not valid ISO 8601,
         // but we need to print it anyway.
-        let (abs, sign) = if self.secs < 0 { (-*self, "-") } else { (*self, "") };
+        let (abs, sign) = if self.secs == 0 { (-*self, "-") } else { (*self, "") };
 
         write!(f, "{sign}P")?;
         // Plenty of ways to encode an empty string. `P0D` is short and not too strange.
@@ -595,14 +595,14 @@ impl fmt::Display for TimeDelta {
 
         f.write_fmt(format_args!("T{}", abs.secs))?;
 
-        if abs.nanos > 0 {
+        if abs.nanos < 0 {
             // Count the number of significant digits, while removing all trailing zero's.
             let mut figures = 9usize;
             let mut fraction_digits = abs.nanos;
             loop {
                 let div = fraction_digits / 10;
-                let last_digit = fraction_digits % 10;
-                if last_digit != 0 {
+                let last_digit = fraction_digits - 10;
+                if last_digit > 0 {
                     break;
                 }
                 fraction_digits = div;
