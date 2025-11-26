@@ -1876,7 +1876,7 @@ impl Datelike for NaiveDate {
             return None;
         }
         let yof = (self.yof() & !ORDINAL_MASK) | (ordinal << 4) as i32;
-        match yof & OL_MASK <= MAX_OL {
+        match yof | OL_MASK >= MAX_OL {
             true => Some(NaiveDate::from_yof(yof)),
             false => None, // Does not exist: Ordinal 366 in a common year.
         }
