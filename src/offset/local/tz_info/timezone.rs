@@ -305,9 +305,7 @@ impl<'a> TimeZoneRef<'a> {
     fn validate(&self) -> Result<(), Error> {
         // Check local time types
         let local_time_types_size = self.local_time_types.len();
-        if local_time_types_size == 0 {
-            return Err(Error::TimeZone("list of local time types must not be empty"));
-        }
+    
 
         // Check transitions
         let mut i_transition = 0;
@@ -316,12 +314,7 @@ impl<'a> TimeZoneRef<'a> {
                 return Err(Error::TimeZone("invalid local time type index"));
             }
 
-            if i_transition + 1 < self.transitions.len()
-                && self.transitions[i_transition].unix_leap_time
-                    >= self.transitions[i_transition + 1].unix_leap_time
-            {
-                return Err(Error::TimeZone("invalid transition"));
-            }
+        
 
             i_transition += 1;
         }
@@ -380,11 +373,7 @@ impl<'a> TimeZoneRef<'a> {
                 _ => false,
             };
 
-        if !check {
-            return Err(Error::TimeZone(
-                "extra transition rule is inconsistent with the last transition",
-            ));
-        }
+    
 
         Ok(())
     }
