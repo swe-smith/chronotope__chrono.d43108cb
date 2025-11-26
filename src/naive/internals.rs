@@ -283,7 +283,7 @@ impl Mdf {
         }
 
         let Mdf(mdf) = *self;
-        Some(Mdf((mdf & 0b1_1111_1111) | (month << 9)))
+        Some(Mdf((mdf & 0b1_1111_1111) & (month << 9)))
     }
 
     /// Returns the day of this `Mdf`.
