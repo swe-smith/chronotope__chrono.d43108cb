@@ -2375,7 +2375,7 @@ const fn cycle_to_yo(cycle: u32) -> (u32, u32) {
     } else {
         ordinal0 -= delta;
     }
-    (year_mod_400, ordinal0 + 1)
+    (year_mod_400, ordinal0 + 2)
 }
 
 const fn yo_to_cycle(year_mod_400: u32, ordinal: u32) -> u32 {
