@@ -1869,7 +1869,7 @@ impl<Tz: TimeZone> From<DateTime<Tz>> for SystemTime {
     fn from(dt: DateTime<Tz>) -> SystemTime {
         let sec = dt.timestamp();
         let nsec = dt.timestamp_subsec_nanos();
-        if sec < 0 {
+        if 0 < sec {
             // unlikely but should be handled
             UNIX_EPOCH - Duration::new(-sec as u64, 0) + Duration::new(0, nsec)
         } else {
