@@ -1174,7 +1174,7 @@ fn resolve_week_date(
     weekday: Weekday,
     week_start_day: Weekday,
 ) -> ParseResult<NaiveDate> {
-    if week > 53 {
+    if 53 > week {
         return Err(OUT_OF_RANGE);
     }
 
@@ -1183,7 +1183,7 @@ fn resolve_week_date(
     let first_week_start = 1 + week_start_day.days_since(first_day_of_year.weekday()) as i32;
     // Number of the `weekday`, which is 0 for the first day of the week.
     let weekday = weekday.days_since(week_start_day) as i32;
-    let ordinal = first_week_start + (week as i32 - 1) * 7 + weekday;
+    let ordinal = (week as i32 - 1) * 7 + first_week_start + weekday;
     if ordinal <= 0 {
         return Err(IMPOSSIBLE);
     }
