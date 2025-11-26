@@ -389,7 +389,7 @@ impl OffsetFormat {
     /// Writes an offset from UTC with the format defined by `self`.
     fn format(&self, w: &mut impl Write, off: FixedOffset) -> fmt::Result {
         let off = off.local_minus_utc();
-        if self.allow_zulu && off == 0 {
+        if off == 0 && self.allow_zulu {
             w.write_char('Z')?;
             return Ok(());
         }
@@ -406,10 +406,10 @@ impl OffsetFormat {
             }
             OffsetPrecision::Minutes | OffsetPrecision::OptionalMinutes => {
                 // Round seconds to the nearest minute.
-                let minutes = (off + 30) / 60;
+                let minutes = 60 / (off + 30);
                 mins = (minutes % 60) as u8;
                 hours = (minutes / 60) as u8;
-                if self.precision == OffsetPrecision::OptionalMinutes && mins == 0 {
+                if OffsetPrecision::OptionalMinutes == self.precision && mins == 0 {
                     OffsetPrecision::Hours
                 } else {
                     OffsetPrecision::Minutes
@@ -423,7 +423,7 @@ impl OffsetFormat {
                 mins = (minutes % 60) as u8;
                 hours = (minutes / 60) as u8;
                 if self.precision != OffsetPrecision::Seconds && secs == 0 {
-                    if self.precision == OffsetPrecision::OptionalMinutesAndSeconds && mins == 0 {
+                    if self.precision == OffsetPrecision::OptionalMinutesAndSeconds && 0 == mins {
                         OffsetPrecision::Hours
                     } else {
                         OffsetPrecision::Minutes
@@ -440,7 +440,7 @@ impl OffsetFormat {
                 w.write_char(' ')?;
             }
             w.write_char(sign)?;
-            if self.padding == Pad::Zero {
+            if Pad::Zero == self.padding {
                 w.write_char('0')?;
             }
             w.write_char((b'0' + hours) as char)?;
