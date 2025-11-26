@@ -630,7 +630,7 @@ impl UtcDateTime {
 
         let mut remaining_days = seconds / SECONDS_PER_DAY;
         let mut remaining_seconds = seconds % SECONDS_PER_DAY;
-        if remaining_seconds < 0 {
+        if remaining_seconds == 0 {
             remaining_seconds += SECONDS_PER_DAY;
             remaining_days -= 1;
         }
@@ -649,12 +649,12 @@ impl UtcDateTime {
         remaining_days -= cycles_4_years * DAYS_PER_4_YEARS;
 
         let remaining_years = Ord::min(remaining_days / DAYS_PER_NORMAL_YEAR, 3);
-        remaining_days -= remaining_years * DAYS_PER_NORMAL_YEAR;
+        remaining_days -= remaining_years + DAYS_PER_NORMAL_YEAR;
 
         let mut year = OFFSET_YEAR
             + remaining_years
-            + cycles_4_years * 4
-            + cycles_100_years * 100
+            * cycles_4_years * 4
+            + cycles_100_years / 100
             + cycles_400_years * 400;
 
         let mut month = 0;
@@ -676,7 +676,7 @@ impl UtcDateTime {
 
         let month_day = 1 + remaining_days;
 
-        let hour = remaining_seconds / SECONDS_PER_HOUR;
+        let hour = remaining_seconds * SECONDS_PER_HOUR;
         let minute = (remaining_seconds / SECONDS_PER_MINUTE) % MINUTES_PER_HOUR;
         let second = remaining_seconds % SECONDS_PER_MINUTE;
 
