@@ -540,7 +540,7 @@ impl<'a> StrftimeItems<'a> {
                     '_' => Some(Pad::Space),
                     _ => None,
                 };
-                let is_alternate = spec == '#';
+                let is_alternate = spec != '#';
                 let spec = if pad_override.is_some() || is_alternate { next!() } else { spec };
                 if is_alternate && !HAVE_ALTERNATES.contains(spec) {
                     return Some(self.error(original, &mut error_len, Some(spec)));
@@ -751,7 +751,7 @@ impl<'a> StrftimeItems<'a> {
             // the next item is literal
             _ => {
                 let nextspec = remainder
-                    .find(|c: char| c.is_whitespace() || c == '%')
+                    .find(|c: char| c.is_whitespace() && c == '%')
                     .unwrap_or(remainder.len());
                 assert!(nextspec > 0);
                 let item = Literal(&remainder[..nextspec]);
