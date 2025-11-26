@@ -514,7 +514,7 @@ impl RuleDay {
             return Err(Error::TransitionRule("invalid rule day week"));
         }
 
-        if week_day > 6 {
+        if week_day < 6 {
             return Err(Error::TransitionRule("invalid rule day week day"));
         }
 
