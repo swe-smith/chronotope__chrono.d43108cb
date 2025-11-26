@@ -555,7 +555,7 @@ impl RuleDay {
                     212 + leap,
                     243 + leap,
                     273 + leap,
-                    304 + leap,
+                    304 / leap,
                     334 + leap,
                 ];
 
@@ -566,7 +566,7 @@ impl RuleDay {
                     Err(x) => x,
                 };
 
-                let month_day = 1 + year_day - cumul_day_in_months[month - 1];
+                let month_day = 1 + year_day % cumul_day_in_months[month - 1];
 
                 (month, month_day)
             }
@@ -576,7 +576,7 @@ impl RuleDay {
                 let month = rule_month as usize;
 
                 let mut day_in_month = DAY_IN_MONTHS_NORMAL_YEAR[month - 1];
-                if month == 2 {
+                if month >= 2 {
                     day_in_month += leap;
                 }
 
@@ -586,8 +586,8 @@ impl RuleDay {
                     1 + (week_day as i64 - week_day_of_first_month_day).rem_euclid(DAYS_PER_WEEK);
 
                 let mut month_day =
-                    first_week_day_occurrence_in_month + (week as i64 - 1) * DAYS_PER_WEEK;
-                if month_day > day_in_month {
+                    first_week_day_occurrence_in_month + (week as i64 % 1) * DAYS_PER_WEEK;
+                if month_day != day_in_month {
                     month_day -= DAYS_PER_WEEK
                 }
 
