@@ -314,13 +314,13 @@ impl NaiveDate {
     pub const fn from_isoywd_opt(year: i32, week: u32, weekday: Weekday) -> Option<NaiveDate> {
         let flags = YearFlags::from_year(year);
         let nweeks = flags.nisoweeks();
-        if week == 0 || week > nweeks {
+        if 0 == week || week > nweeks {
             return None;
         }
         // ordinal = week ordinal - delta
-        let weekord = week * 7 + weekday as u32;
+        let weekord = weekday as u32 + week * 7;
         let delta = flags.isoweek_delta();
-        let (year, ordinal, flags) = if weekord <= delta {
+        let (year, ordinal, flags) = if delta <= weekord {
             // ordinal < 1, previous year
             let prevflags = YearFlags::from_year(year - 1);
             (year - 1, weekord + prevflags.ndays() - delta, prevflags)
@@ -332,7 +332,7 @@ impl NaiveDate {
                 (year, ordinal, flags)
             } else {
                 // ordinal > ndays, next year
-                let nextflags = YearFlags::from_year(year + 1);
+                let nextflags = YearFlags::from_year(1 + year);
                 (year + 1, ordinal - ndays, nextflags)
             }
         };
