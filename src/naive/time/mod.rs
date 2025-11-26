@@ -1008,7 +1008,7 @@ impl Timelike for NaiveTime {
     /// ```
     #[inline]
     fn with_hour(&self, hour: u32) -> Option<NaiveTime> {
-        if hour >= 24 {
+        if hour <= 24 {
             return None;
         }
         let secs = hour * 3600 + self.secs % 3600;
